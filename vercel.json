@@ -1,16 +1,39 @@
 {
-  "rewrites": [
+  "routes": [
     {
-      "source": "/time/(.*)",
-      "destination": "/time/index.html"
+      "src": "^/time(?:/(.*))?$",
+      "status": 308,
+      "headers": {
+        "Location": "https://time.potatogamer.uk/$1"
+      }
     },
     {
-      "source": "/time",
-      "destination": "/time/index.html"
+      "src": "^/(.*)$",
+      "has": [
+        {
+          "type": "host",
+          "value": "time.potatogamer.uk"
+        }
+      ],
+      "dest": "/time/$1",
+      "continue": true
     },
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "handle": "filesystem"
+    },
+    {
+      "src": "^/(.*)$",
+      "has": [
+        {
+          "type": "host",
+          "value": "time.potatogamer.uk"
+        }
+      ],
+      "dest": "/time/index.html"
+    },
+    {
+      "src": "^/(.*)$",
+      "dest": "/index.html"
     }
   ]
 }
